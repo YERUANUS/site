@@ -11,9 +11,51 @@
     color: #e8e8f0;
     font-family: 'Segoe UI', Roboto, sans-serif;
     line-height: 1.7;
-    padding: 40px 16px;
   }
-  .container { max-width: 800px; margin: 0 auto; }
+
+  /* ---------- ШАПКА ---------- */
+  .header {
+    background: #1e2630;
+    text-align: center;
+    padding: 28px 16px 20px;
+    border-bottom: 1px solid #2a323d;
+  }
+  .logo {
+    font-size: 26px;
+    font-weight: 700;
+    color: #ffffff;
+  }
+  .logo .star { margin-right: 8px; }
+  .tagline {
+    color: #9aa4b0;
+    font-size: 14px;
+    margin-top: 6px;
+  }
+  .nav {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    margin-top: 22px;
+    flex-wrap: wrap;
+  }
+  .nav a {
+    display: inline-block;
+    padding: 9px 22px;
+    border-radius: 22px;
+    background: #273140;
+    color: #cfd6de;
+    font-size: 15px;
+    text-decoration: none;
+    transition: background 0.2s;
+  }
+  .nav a:hover { background: #33404f; }
+  .nav a.active {
+    background: #33404f;
+    color: #ffffff;
+  }
+
+  /* ---------- КОНТЕНТ ---------- */
+  .container { max-width: 800px; margin: 0 auto; padding: 40px 16px; }
   h1 {
     font-size: 28px;
     color: #ffffff;
@@ -42,15 +84,30 @@
   a:hover { text-decoration: underline; }
   .footer {
     margin-top: 46px;
-    padding-top: 20px;
+    padding: 20px 16px;
     border-top: 1px solid #26262f;
     color: #7a7a90;
     font-size: 13px;
     text-align: center;
+    background: #0d0d12;
   }
 </style>
 </head>
 <body>
+
+<!-- ШАПКА -->
+<div class="header">
+  <div class="logo"><span class="star">⭐</span>YULA</div>
+  <div class="tagline">Звёзды Telegram дешевле, чем в Telegram</div>
+  <div class="nav">
+    <a href="index.html">Главная</a>
+    <a href="offer.html" class="active">Оферта</a>
+    <a href="index.html">Возвраты</a>
+    <a href="index.html">Контакты</a>
+  </div>
+</div>
+
+<!-- КОНТЕНТ -->
 <div class="container">
 
   <h1>📜 Публичная оферта</h1>
@@ -90,7 +147,7 @@
     </ol>
   </div>
 
-  <h2>5. Цена и оплaтa</h2>
+  <h2>5. Цена и оплата</h2>
   <div class="card">
     <p>5.1. Цены указаны в рублях и действуют на момент оформления заявки. Исполнитель вправе изменять цены без предварительного уведомления; на уже оформленную заявку цена не меняется.</p>
     <p>5.2. Оплата производится одним платежом по реквизитам, указанным в боте. Комиссии платёжных систем и переводов оплачивает Покупатель, если иное не указано.</p>
@@ -123,7 +180,10 @@
     <p><b>Редакция Оферты:</b> 3 декабря 2026 г.</p>
   </div>
 
-  <div class="footer">© 2026 YULA. Все права защищены.</div>
 </div>
+
+<div class="footer">© 2026 YULA. Все права защищены.</div>
+
 </body>
 </html>
+
