@@ -1,258 +1,111 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>YULA</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>YULA — Mini App</title>
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;800&display=swap">
 <style>
-:root{
-  color-scheme:dark;
-  --bg:#000;--card:#0f0c07;--line:rgba(226,182,80,.2);
-  --gold:#e2b650;--gold-hi:#fff3c4;--gold-lo:#8a6a1c;
-  --text:#f6f1e4;--mute:#9a927e;
-  box-sizing:border-box;
-  padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
-}
-html{scroll-padding-top:env(safe-area-inset-top,0px)}
-*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-body{margin:0;background:var(--bg);color:var(--text);font-family:Manrope,-apple-system,"Segoe UI",Roboto,sans-serif;min-height:100vh}
-.app{max-width:480px;margin:0 auto;padding:16px 16px 120px;position:relative;overflow-x:hidden}
-.screen{display:none;animation:in .35s ease both}
-.screen.on{display:block}
-@keyframes in{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
-.top{display:flex;align-items:center;justify-content:space-between;margin-bottom:18px}
-.brand{display:flex;align-items:center;gap:8px;font-weight:800;letter-spacing:.14em}
-.brand svg{width:22px;height:22px}
-.chip{font-size:13px;color:var(--mute);border:1px solid var(--line);border-radius:99px;padding:6px 12px}
-.gold-text{background:linear-gradient(120deg,var(--gold-hi),var(--gold) 55%,var(--gold-lo));-webkit-background-clip:text;background-clip:text;color:transparent}
-.balance{border:1px solid var(--line);border-radius:22px;padding:18px;background:radial-gradient(120% 140% at 100% 0,rgba(226,182,80,.16),transparent 60%),var(--card)}
-.balance small{color:var(--mute);font-size:13px}
-.balance b{display:block;font-size:34px;font-weight:800;margin-top:4px}
-.hero{position:relative;margin:14px 0;border-radius:22px;padding:20px;overflow:hidden;border:1px solid var(--line);background:radial-gradient(90% 120% at 85% 20%,rgba(226,182,80,.32),transparent 60%),#0a0805}
-.hero h2{margin:0 0 6px;font-size:22px;line-height:1.2;max-width:62%}
-.hero p{margin:0;color:var(--mute);font-size:14px;max-width:62%}
-.hero svg{position:absolute;right:-6px;top:50%;width:120px;height:120px;margin-top:-60px;filter:drop-shadow(0 0 22px rgba(255,214,120,.8));animation:pulse 3.2s ease-in-out infinite}
-@keyframes pulse{50%{transform:scale(1.12) rotate(8deg);opacity:.85}}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.tile{border:1px solid var(--line);background:var(--card);border-radius:20px;padding:16px;min-height:104px;text-align:left;color:var(--text);font:inherit;cursor:pointer;transition:transform .15s,border-color .2s,box-shadow .2s}
-.tile:active{transform:scale(.97)}
-.tile:hover{border-color:var(--gold);box-shadow:0 0 24px rgba(226,182,80,.15)}
-.tile .ico{font-size:24px;display:block;margin-bottom:12px}
-.tile b{display:block;font-size:16px}
-.tile span.s{font-size:12px;color:var(--mute)}
-.live{margin-top:16px;text-align:center;color:var(--mute);font-size:13px}
-.live i{display:inline-block;width:7px;height:7px;border-radius:50%;background:#4ade80;margin-right:6px;box-shadow:0 0 8px #4ade80}
-.back{background:none;border:0;color:var(--gold);font:inherit;font-size:15px;cursor:pointer;padding:6px 0}
-h1{font-size:26px;margin:6px 0 16px}
-.seg{display:flex;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:4px;margin-bottom:14px}
-.seg button{flex:1;border:0;background:none;color:var(--mute);font:inherit;font-weight:600;padding:10px;border-radius:10px;cursor:pointer;transition:.2s}
-.seg button.on{background:linear-gradient(120deg,var(--gold-hi),var(--gold));color:#1a1204}
-.field{border:1px solid var(--line);background:var(--card);border-radius:20px;padding:18px;margin-bottom:12px}
-.field label{color:var(--mute);font-size:13px}
-.qty{display:flex;align-items:baseline;gap:8px}
-.qty input{width:100%;background:none;border:0;outline:0;color:var(--text);font:inherit;font-size:44px;font-weight:800}
-.qty span{font-size:20px}
-input[type=range]{width:100%;margin:10px 0 4px;accent-color:var(--gold)}
-.chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
-.chips button{border:1px solid var(--line);background:none;color:var(--text);font:inherit;font-size:14px;padding:8px 14px;border-radius:99px;cursor:pointer}
-.chips button:active,.chips button.on{border-color:var(--gold);color:var(--gold)}
-.user{display:none}
-.user.on{display:block;animation:in .3s both}
-.user input{width:100%;margin-top:8px;background:#000;border:1px solid var(--line);border-radius:12px;padding:12px;color:var(--text);font:inherit;font-size:16px;outline:0}
-.user input:focus{border-color:var(--gold)}
-.shake{animation:shake .4s}
-@keyframes shake{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
-.sum{display:flex;justify-content:space-between;align-items:flex-end}
-.old{color:var(--mute);text-decoration:line-through;font-size:15px}
-.save{display:inline-block;margin-top:6px;font-size:12px;font-weight:800;color:#1a1204;background:var(--gold);border-radius:99px;padding:4px 10px}
-.price{font-size:34px;font-weight:800}
-.pay{position:fixed;left:0;right:0;bottom:0;padding:12px 16px calc(12px + env(safe-area-inset-bottom,0px));background:linear-gradient(transparent,#000 35%);display:none}
-.pay.on{display:block}
-.pay button{display:block;width:100%;max-width:448px;margin:0 auto;border:0;border-radius:18px;padding:17px;font:inherit;font-size:17px;font-weight:800;color:#1a1204;background:linear-gradient(120deg,var(--gold-hi),var(--gold) 60%,#c9972b);box-shadow:0 0 30px rgba(226,182,80,.35);cursor:pointer;transition:transform .15s}
-.pay button:active{transform:scale(.98)}
-.ov{position:fixed;inset:0;background:rgba(0,0,0,.8);display:none;align-items:center;justify-content:center;padding:24px;z-index:9}
-.ov.on{display:flex}
-.sheet{width:100%;max-width:360px;background:var(--card);border:1px solid var(--line);border-radius:26px;padding:28px 22px;text-align:center;animation:in .35s both}
-.sheet h3{margin:14px 0 6px;font-size:21px}
-.sheet p{margin:0 0 18px;color:var(--mute);font-size:14px;line-height:1.5}
-.sheet button{border:1px solid var(--gold);background:none;color:var(--gold);font:inherit;font-weight:700;padding:12px 28px;border-radius:14px;cursor:pointer}
-.ok{width:64px;height:64px}
-.ok circle,.ok path{fill:none;stroke:var(--gold);stroke-width:3;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:200;stroke-dashoffset:200;animation:draw .7s .1s forwards}
-.ok path{animation-delay:.5s;stroke-dasharray:50;stroke-dashoffset:50}
-@keyframes draw{to{stroke-dashoffset:0}}
-.spark{position:fixed;width:14px;height:14px;pointer-events:none;z-index:10;animation:fly 1s ease-out forwards}
-@keyframes fly{to{transform:translate(var(--x),var(--y)) scale(.2) rotate(180deg);opacity:0}}
-.plans{display:grid;gap:14px;margin-top:6px}
-.plan{display:flex;justify-content:space-between;align-items:center;border:1px solid var(--line);background:var(--card);border-radius:20px;padding:18px;color:var(--text);font:inherit;text-align:left;cursor:pointer;transition:.2s;position:relative}
-.plan.on{border-color:var(--gold);box-shadow:0 0 28px rgba(226,182,80,.18)}
-.plan b{font-size:18px;display:block}
-.plan small{color:var(--mute);font-size:13px}
-.plan .p{font-size:22px;font-weight:800}
-.plan em{position:absolute;top:-10px;right:14px;font-style:normal;font-size:11px;font-weight:800;color:#1a1204;background:var(--gold);border-radius:99px;padding:3px 10px}
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    background: #0d0d12;
+    color: #e8e8f0;
+    font-family: 'Segoe UI', Roboto, sans-serif;
+    padding: 20px 16px;
+    line-height: 1.6;
+  }
+  .greeting {
+    text-align: center;
+    font-size: 22px;
+    font-weight: 700;
+    color: #ffffff;
+    margin: 16px 0 6px;
+  }
+  .sub {
+    text-align: center;
+    color: #9a9ab0;
+    font-size: 14px;
+    margin-bottom: 28px;
+  }
+  .card {
+    background: #16161e;
+    border: 1px solid #26262f;
+    border-radius: 14px;
+    padding: 18px;
+    margin-bottom: 14px;
+  }
+  .card h2 {
+    font-size: 17px;
+    color: #b18cff;
+    margin-bottom: 10px;
+  }
+  .row {
+    display: flex;
+    justify-content: space-between;
+    font-size: 15px;
+    padding: 8px 0;
+    border-bottom: 1px solid #26262f;
+  }
+  .row:last-child { border-bottom: none; }
+  .row .price { color: #ffffff; font-weight: 600; }
+  .cta {
+    display: block;
+    text-align: center;
+    background: #7c5cff;
+    color: #ffffff;
+    text-decoration: none;
+    font-weight: 700;
+    font-size: 16px;
+    padding: 14px;
+    border-radius: 12px;
+    margin: 22px 0 12px;
+  }
+  .note {
+    text-align: center;
+    color: #9a9ab0;
+    font-size: 13px;
+  }
 </style>
 </head>
 <body>
-<svg width="0" height="0" style="position:absolute"><defs>
-<linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff3c4"/><stop offset=".55" stop-color="#e2b650"/><stop offset="1" stop-color="#8a6a1c"/></linearGradient>
-<symbol id="st" viewBox="0 0 24 24"><path fill="url(#g)" d="M12 0C12.8 7 17 11.2 24 12 17 12.8 12.8 17 12 24 11.2 17 7 12.8 0 12 7 11.2 11.2 7 12 0Z"/></symbol>
-</defs></svg>
 
-<div class="app">
-  <!-- ГЛАВНАЯ -->
-  <section class="screen on" id="home">
-    <div class="top">
-      <div class="brand"><svg><use href="#st"/></svg><span class="gold-text">YULA</span></div>
-      <div class="chip" id="uname">@username</div>
-    </div>
-    <div class="balance"><small>Баланс</small><b class="gold-text">250 ₽</b></div>
-    <div class="hero">
-      <h2>Звёзды дешевле на <span class="gold-text">14%</span></h2>
-      <p>Выдача за 1–2 минуты после оплаты</p>
-      <svg><use href="#st"/></svg>
-    </div>
-    <div class="grid">
-      <button class="tile" data-go="stars"><span class="ico">⭐</span><b>Звёзды</b><span class="s">от 50 шт.</span></button>
-      <button class="tile" data-go="premium"><span class="ico">👑</span><b>Premium</b><span class="s">3, 6, 12 мес.</span></button>
-      <button class="tile" data-soon><span class="ico">💎</span><b>TON</b><span class="s">по выгодному курсу</span></button>
-      <button class="tile" data-soon><span class="ico">🖼️</span><b>NFT</b><span class="s">витрина</span></button>
-    </div>
-    <div class="live"><i></i>Сегодня выдано <b class="gold-text" id="cnt">48 200</b> звёзд</div>
-  </section>
+  <div class="greeting" id="greeting">✨ Добро пожаловать в YULA!</div>
+  <div class="sub">Звёзды, TON и NFT-подарки. Выдача за 15–30 минут, без скрытых комиссий.</div>
 
-  <!-- ПОКУПКА ЗВЁЗД -->
-  <section class="screen" id="stars">
-    <button class="back" data-go="home">‹ Назад</button>
-    <h1>Купить звёзды</h1>
-    <div class="seg" id="mode"><button class="on" data-m="me">Себе</button><button data-m="gift">В подарок 🎁</button></div>
-    <div class="field user" id="user"><label>Кому отправить</label><input id="to" placeholder="@username" autocapitalize="off"></div>
-    <div class="field">
-      <label>Сколько звёзд</label>
-      <div class="qty"><input id="q" type="number" inputmode="numeric" value="500"><span>⭐</span></div>
-      <input id="r" type="range" min="50" max="10000" step="50" value="500">
-      <div class="chips" id="chips"></div>
-    </div>
-    <div class="field sum">
-      <div><div class="old" id="old"></div><span class="save" id="save"></span></div>
-      <div class="price gold-text" id="price"></div>
-    </div>
-  </section>
+  <div class="card">
+    <h2>⭐ Telegram Stars</h2>
+    <div class="row"><span>50 звёзд</span><span class="price">70 ₽</span></div>
+    <div class="row"><span>100 звёзд</span><span class="price">140 ₽</span></div>
+    <div class="row"><span>250 звёзд</span><span class="price">350 ₽</span></div>
+    <div class="row"><span>500 звёзд</span><span class="price">700 ₽</span></div>
+    <div class="row"><span>1000 звёзд</span><span class="price">1400 ₽</span></div>
+  </div>
 
-  <!-- PREMIUM -->
-  <section class="screen" id="premium">
-    <button class="back" data-go="home">‹ Назад</button>
-    <h1>Telegram Premium</h1>
-    <div class="plans" id="plans"></div>
-  </section>
-</div>
+  <div class="card">
+    <h2>⚡ TON</h2>
+    <div class="row"><span>1 TON</span><span class="price">370 ₽</span></div>
+    <div class="row"><span>5 TON</span><span class="price">1850 ₽</span></div>
+    <div class="row"><span>10 TON</span><span class="price">3700 ₽</span></div>
+  </div>
 
-<div class="pay" id="pay"><button id="payBtn"></button></div>
-<div class="ov" id="ov"><div class="sheet">
-  <svg class="ok" viewBox="0 0 64 64"><circle cx="32" cy="32" r="29"/><path d="M19 33l9 9 17-19"/></svg>
-  <h3 id="ot">Заказ создан</h3>
-  <p>Это демо-прототип: реальная оплата и выдача подключаются на стороне бота. Цены здесь условные.</p>
-  <button id="oc">Закрыть</button>
-</div></div>
+  <div class="card">
+    <h2>🖼 NFT-подарки</h2>
+    <div class="row"><span>Витрина — от 14 ₽ до редких</span><span class="price">в боте</span></div>
+  </div>
+
+  <a class="cta" id="orderBtn" href="https://t.me/YUL1KBOT">🛒 Оформить заказ в боте</a>
+  <div class="note">Оплата по реквизитам прямо в чате с ботом. Открой меню и выбери товар — бот всё подскажет.</div>
 
 <script>
-// ---- Данные (в настоящем приложении цены приходят с сервера) ----
-var PRICE = 1.2, TG = 1.4, MIN = 50, MAX = 50000;
-var qty = 500, mode = 'me', shown = 0, screen = 'home', plan = 0;
-var PLANS = [{ m: 3, p: 1080 }, { m: 6, p: 1400 }, { m: 12, p: 2510 }]; // цены Premium в рублях
-var $ = function (id) { return document.getElementById(id); };
-var tg = window.Telegram && window.Telegram.WebApp; // есть только внутри Telegram
+  var BOT_USERNAME = "YUL1KBOT";
 
-// Имя пользователя из Telegram, если открыто внутри него
-try { if (tg && tg.initDataUnsafe.user) $('uname').textContent = '@' + (tg.initDataUnsafe.user.username || tg.initDataUnsafe.user.first_name); tg && tg.ready(); } catch (e) {}
-
-function haptic() { try { tg ? tg.HapticFeedback.impactOccurred('light') : navigator.vibrate && navigator.vibrate(8); } catch (e) {} }
-function fmt(n) { return n.toLocaleString('ru-RU', { maximumFractionDigits: 0 }); }
-
-// ---- Навигация между экранами ----
-function go(id) {
-  document.querySelectorAll('.screen').forEach(function (s) { s.classList.toggle('on', s.id === id); });
-  screen = id; $('pay').classList.toggle('on', id === 'stars' || id === 'premium'); refreshPay();
-  window.scrollTo(0, 0); haptic();
-}
-document.querySelectorAll('[data-go]').forEach(function (b) { b.onclick = function () { go(b.dataset.go); }; });
-document.querySelectorAll('[data-soon]').forEach(function (b) { b.onclick = function () { b.classList.add('shake'); setTimeout(function () { b.classList.remove('shake'); }, 400); haptic(); }; });
-
-// ---- Расчёт цены с «прокруткой» цифр ----
-function render(animate) {
-  var total = Math.round(qty * PRICE), tgTotal = Math.round(qty * TG);
-  var from = shown; shown = total;
-  var t0 = performance.now();
-  (function step(t) {
-    var k = animate ? Math.min((t - t0) / 350, 1) : 1;
-    $('price').textContent = fmt(Math.round(from + (total - from) * k)) + ' ₽';
-    if (k < 1) requestAnimationFrame(step);
-  })(t0);
-  $('old').textContent = 'В Telegram: ' + fmt(tgTotal) + ' ₽';
-  $('save').textContent = 'Экономия ' + fmt(tgTotal - total) + ' ₽ (' + Math.round((1 - PRICE / TG) * 100) + '%)';
-  refreshPay();
-  $('q').value = qty; $('r').value = Math.min(qty, 10000);
-  document.querySelectorAll('#chips button').forEach(function (c) { c.classList.toggle('on', +c.dataset.v === qty); });
-}
-// Текст на золотой кнопке зависит от открытого экрана
-function refreshPay() {
-  var t = screen === 'premium' ? PLANS[plan].p : Math.round(qty * PRICE);
-  $('payBtn').textContent = 'Оплатить ' + fmt(t) + ' ₽';
-}
-function setQty(v) { qty = Math.max(MIN, Math.min(MAX, Math.round(+v) || MIN)); render(true); }
-
-[50, 100, 500, 1000, 5000].forEach(function (v) {
-  var b = document.createElement('button'); b.textContent = fmt(v); b.dataset.v = v;
-  b.onclick = function () { setQty(v); haptic(); }; $('chips').appendChild(b);
-});
-$('q').oninput = function () { qty = Math.max(MIN, Math.min(MAX, Math.round(+this.value) || MIN)); render(false); this.value = this.value; };
-$('r').oninput = function () { setQty(this.value); };
-
-// ---- Карточки Premium ----
-PLANS.forEach(function (x, i) {
-  var b = document.createElement('button'); b.className = 'plan' + (i === plan ? ' on' : '');
-  b.innerHTML = (i === 2 ? '<em>Выгоднее всего</em>' : '') + '<div><b>' + x.m + (x.m === 3 ? ' месяца' : ' месяцев') + '</b><small>≈ ' + fmt(x.p / x.m) + ' ₽ в месяц</small></div><div class="p gold-text">' + fmt(x.p) + ' ₽</div>';
-  b.onclick = function () {
-    plan = i; haptic();
-    document.querySelectorAll('.plan').forEach(function (e, j) { e.classList.toggle('on', j === i); });
-    refreshPay();
-  };
-  $('plans').appendChild(b);
-});
-
-// ---- Себе / в подарок ----
-document.querySelectorAll('#mode button').forEach(function (b) {
-  b.onclick = function () {
-    mode = b.dataset.m; haptic();
-    document.querySelectorAll('#mode button').forEach(function (x) { x.classList.toggle('on', x === b); });
-    $('user').classList.toggle('on', mode === 'gift');
-  };
-});
-
-// ---- Оплата (демо) + салют из звёзд ----
-$('payBtn').onclick = function () {
-  if (screen === 'stars' && mode === 'gift' && !/^@?\w{5,32}$/.test($('to').value.trim())) {
-    $('user').classList.add('shake'); setTimeout(function () { $('user').classList.remove('shake'); }, 400);
-    $('to').focus(); return;
+  var user = Telegram.WebApp.initDataUnsafe && Telegram.WebApp.initDataUnsafe.user;
+  if (user) {
+    var name = user.first_name || user.username;
+    document.getElementById('greeting').textContent = '✨ Привет, ' + name + '!';
   }
-  haptic();
-  $('ot').textContent = 'Заказ №' + (1000 + Math.floor(Math.random() * 900)) + ' создан';
-  $('ov').classList.add('on');
-  for (var i = 0; i < 18; i++) {
-    var s = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
-    s.setAttribute('class', 'spark'); s.innerHTML = '<use href="#st"/>';
-    var a = Math.random() * 6.28, d = 90 + Math.random() * 130;
-    s.style.left = '50%'; s.style.top = '45%';
-    s.style.setProperty('--x', Math.cos(a) * d + 'px'); s.style.setProperty('--y', Math.sin(a) * d + 'px');
-    document.body.appendChild(s); setTimeout(function (n) { n.remove(); }, 1000, s);
-  }
-};
-$('oc').onclick = function () { $('ov').classList.remove('on'); go('home'); };
-
-// ---- Живой счётчик «выдано сегодня» ----
-var n = 48200; setInterval(function () { n += Math.floor(Math.random() * 120); $('cnt').textContent = fmt(n); }, 2500);
-
-render(false);
+  Telegram.WebApp.ready();
+  Telegram.WebApp.expand();
 </script>
 </body>
 </html>
